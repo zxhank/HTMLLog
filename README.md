@@ -1,6 +1,8 @@
 # 从代码到实物：DIY半导体设备 课程个人日志网站（HTMLLog）
 
-黄子歆 · 半导体03班
+黄子歆 · 2026112770 · 大功率半导体专业 · 半导体03班
+
+期末项目拟改用 8 英寸厚纸板和清水，增加称重检测。现有 R1 图纸和低速程序保留为早期设计，尚未按新尺寸改版。
 
 [课程首页](index.html) · [课程原始模板](https://swjtufablab.github.io/codes2things-people/JDEXAMPLE/zhangshan1896110515/index.html)
 
