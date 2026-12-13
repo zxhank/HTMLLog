@@ -1,8 +1,38 @@
-# 从代码到实物：DIY 半导体设备｜课程个人日志
+# 从代码到实物：DIY半导体设备 课程个人日志网站（HTMLLog）
 
-[日志首页](index.html) · [第 9 页 · 中期秒表制作过程](9.html) · [第 13 页 · 期末旋涂机](13.html)
+黄子歆 · 半导体03班
 
-下载完整仓库后，用浏览器打开 `index.html`。图片可点击查看原图。中期模型、调试照片和源码在 `中期记录/`，期末设计与固件在 `spin/`，早期方案在 `设计资料/`。
+[课程首页](index.html) · [课程原始模板](https://swjtufablab.github.io/codes2things-people/JDEXAMPLE/zhangshan1896110515/index.html)
+
+克隆仓库或下载 ZIP 解压后，用浏览器打开根目录的 `index.html`。
+
+```sh
+git clone https://github.com/zxhank/HTMLLog.git
+```
+
+- [0：个人简介](0.html)
+- [1：什么是创客](1.html)
+- [2：Git项目管理](2.html)
+- [3：3D设计](3.html)
+- [4：3D打印](4.html)
+- [5：电子焊接](5.html)
+- [6：C语言入门](6.html)
+- [7：嵌入式计算](7.html)
+- [8：电机项目](8.html)
+- [9：中期创客项目](9.html)
+- [10：PCB设计](10.html)
+- [11：半导体制造工艺讲座和企业参观](11.html)
+- [12：激光切割](12.html)
+- [13：期末创新项目](13.html)
+
+## 制作记录与附件
+
+- [步进电机标定与空载加速曲线](records/8.html) · [测试代码](spin/firmware/TB6600Ramp/TB6600Ramp.ino)
+- [单针秒表制作过程](records/9.html) · [模型、接线照片与程序](中期记录/)
+- [晶圆旋涂机制作日志](records/13.html) · [图纸与物料](spin/README.md) · [控制程序](spin/firmware/README.md)
+
+<details>
+<summary>实验数据和早期设计存档</summary>
 
 ## 12 月 13 日 · 步进电机空载测试
 
@@ -75,4 +105,4 @@
 - [Ossila 旋涂机使用手册](https://www.ossila.com/pages/spin-coater-user-manual)
 - [Ossila 旋涂与自动供液说明](https://www.ossila.com/pages/getting-started-with-the-ossila-spin-coater)
 
-
+</details>

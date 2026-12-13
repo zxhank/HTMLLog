@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>6：C语言入门</title>
 <link rel="stylesheet" href="style.css">
-<meta name="viewport" content="width=device-width, initial-scale=1"></head>
+</head>
 <body>
-<h1>“从代码到实物：DIY半导体设备” 课程个人日志网站（HTMLLog）</h1>
+<h1>“从代码到实物：DIY半导体设备” 课程个人日志网站（HTMLLog）实例</h1>
 <ul>
   <li><a href="index.html">返回首页</a></li>
   <li><a href="5.html">上一条：5：电子焊接</a></li>
@@ -14,11 +14,11 @@
 </ul>
 <h2>6：C语言入门</h2>
 <ul>
-  <li>日期：</li>
+  <li>日期：2026 年 12 月 9 日、10 日</li>
   <li>要点：变量、分支循环、函数与指针的基础。</li>
-  <li>练习程序：</li>
-  <li>遇到的问题与解决：</li>
-  <li>心得：</li>
+  <li>练习程序：用 Arduino C++ 编写<a href="中期记录/TB6600Jog/TB6600Jog.ino">点动程序</a>，在循环内输出 20 个脉冲，再用<a href="中期记录/TB6600Button/TB6600Button.ino">按键程序</a>控制两段定时转动。</li>
+  <li>遇到的问题与解决：定时循环中的延时会影响脉冲间隔。高速测试改用 <code>micros()</code> 记录下一个脉冲的时间。</li>
+  <li>心得：设定周期和实际执行周期可能有差别，需要记录运行时长和脉冲总数。</li>
 </ul>
 </body>
 </html>
