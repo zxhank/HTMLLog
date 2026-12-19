@@ -32,6 +32,20 @@
 <figure style="margin:0"><a href="../spin/demo/oled-back.jpg"><img src="../spin/demo/oled-back.jpg" alt="OLED 小屏背面，可见驱动电路与焊点" style="width:100%;height:auto"></a><figcaption>OLED 小屏背面。</figcaption></figure>
 </div>
 </section>
+<section id="spinlab">
+<h2>12 月 19 日晚 · SpinLab 安卓控制与云端运行记录</h2>
+<p>下午用手机网页调通了电机，晚上又做了一个安卓应用。每次试转只要选两项：转速有 60、120、300、600 rpm 四档，恒速时间有 3、5、9、10 秒四档。比如选 120 rpm、9 秒，算上启动前的 3 秒延迟和加减速，从确认启动到程序结束大约要 15.2 秒。</p>
+<figure style="margin:1em auto;max-width:42rem">
+<div style="aspect-ratio:1919/1080;position:relative;overflow:hidden"><img src="../spin/demo/spinlab-rig.jpg" alt="蓝色围挡内装有红色转盘，旁边是独立的 OLED 显示盒" style="position:absolute;top:50%;left:50%;height:auto;width:56.28%;transform:translate(-50%,-50%) rotate(-90deg)"></div>
+<figcaption>旋涂机装配后的外观和独立显示盒。带盘转速还没有实测。</figcaption></figure>
+<p>手机连上 SpinLab 热点后可以控制电机，但不一定能同时上网。所以每次启动前先把参数存在手机里，结束后再写入结果，等能连上服务器时自动补传。这样即使暂时没有外网，也不用拿纸笔逐次记下参数。</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.2rem;align-items:start">
+<figure style="margin:0"><a href="../spin/demo/spinlab-app.jpg"><img src="../spin/demo/spinlab-app.jpg" alt="SpinLab 安卓控制页，已选 120 rpm、恒速 9 秒，下方是启动和紧急停止按钮" style="width:100%;height:auto;aspect-ratio:1256/1900;object-fit:cover;object-position:top"></a><figcaption>安卓控制页。截图时设备未连接，启动按钮为灰色。</figcaption></figure>
+<figure style="margin:0"><a href="../spin/demo/spinlab-cloud.png"><img src="../spin/demo/spinlab-cloud.png" alt="云端查询到四次 120 rpm 的运行记录，两次完成、两次手动停止" style="width:100%;height:auto"></a><figcaption>云端记录页。表里的恒速时间是设定值，提前停止时不代表实际运行了这么久。</figcaption></figure>
+</div>
+<p>第一次查记录时，只看到了两次正常完成的试转，手动急停的两次没显示出来。后来再查，21:13:17 和 21:13:52 开始的两次试转也都显示为“手动停止”。这让我想到，按下急停和收到设备的停止确认是两件事。新版先记下急停请求，收不到确认时单独标为“急停未确认”。软件停止只能请求停发脉冲，不能据此判断转盘已经停稳。</p>
+<p><strong>运行记录核实入口：</strong><a href="https://198.2.237.236:8443/spin/" rel="noreferrer">https://198.2.237.236:8443/spin/</a>（查询密码另附）。可对照上图的开始时间、设定转速、恒速时间和结果。</p>
+</section>
 <section id="r2">
 <h2>12 月 18 日 · 旋涂机 R2 打印与试装</h2>
 <p><strong>孔洞堵塞。</strong>模型里留了孔，打印出来却有些孔没通。轴套的窄槽里也能看到残料，试装前得先清理，再用螺丝逐孔试穿。</p>
