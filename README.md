@@ -2,6 +2,12 @@
 
 黄子歆 · 2026112770 · 大功率半导体专业 · 半导体03班
 
+**12 月 19 日 · 单针秒表验收**　单针秒表完成整机验收，团队合影于西南交大 9 教 9201 室。
+
+[验收记录与合影](records/9.html#acceptance) · [验收合影原图](中期记录/验收合影.jpg)
+
+<img src="中期记录/验收合影.jpg" width="48%" alt="单针秒表验收团队合影">
+
 **12 月 18 日 · 旋涂机 R2 试装**　部分孔洞堵塞，零件也没打齐。下次先试打孔槽，再按爆炸图核对数量。
 
 [试装记录](records/13.html#r2) · [彩色爆炸图](spin/r2/exploded.png) · [彩色 3D 模型](spin/r2/model.html)（下载后用浏览器打开）
@@ -34,7 +40,7 @@ git clone https://github.com/zxhank/HTMLLog.git
 ## 制作记录与附件
 
 - [步进电机标定与空载加速曲线](records/8.html) · [测试代码](spin/firmware/TB6600Ramp/TB6600Ramp.ino)
-- [单针秒表制作过程](records/9.html) · [模型、接线照片与程序](中期记录/)
+- [单针秒表制作过程](records/9.html) · [验收合影](中期记录/验收合影.jpg) · [模型、接线照片与程序](中期记录/)
 - [晶圆旋涂机制作日志](records/13.html) · [图纸与物料](spin/README.md) · [控制程序](spin/firmware/README.md)
 
 <details>
