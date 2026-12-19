@@ -9,6 +9,29 @@
 <h1>“从代码到实物：DIY半导体设备” 课程个人日志网站（HTMLLog）</h1>
 <p><a href="../index.html">课程首页</a> · <a href="../13.html">返回第 13 条日志</a></p>
 <main>
+<section id="wifi-control">
+<h2>12 月 19 日 · 加速度传感器尝试与双 ESP32 手机控制</h2>
+<h3>尝试加装三轴加速度传感器</h3>
+<p>今天原计划给旋涂机加装一块三轴加速度传感器。用万用表测量各引脚参数均正常，电脑也能识别到 ESP32 开发板，但始终无法正确读取传感器数据；尝试多种接线方法依然无效，很沮丧。</p>
+<p>进一步对比发现：同一份代码，接入传感器时 ESP32 无法正常控制电机，取下传感器后就能正常控制。因此怀疑传感器短路，随即决定放弃该方案。</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;align-items:start">
+<figure style="margin:0"><a href="../spin/demo/accelerometer-1.jpg"><img src="../spin/demo/accelerometer-1.jpg" alt="手持紫色三轴加速度传感器模块，板上有 MCU-6050 字样与引脚标注" style="width:100%;height:auto"></a><figcaption>尝试接入的三轴加速度传感器模块（MCU-6050）。</figcaption></figure>
+<figure style="margin:0"><a href="../spin/demo/accelerometer-2.jpg"><img src="../spin/demo/accelerometer-2.jpg" alt="另一角度的三轴加速度传感器模块，可见引脚排列" style="width:100%;height:auto"></a><figcaption>加速度传感器模块的另一角度。</figcaption></figure>
+<figure style="margin:0"><a href="../spin/demo/microswitch.jpg"><img src="../spin/demo/microswitch.jpg" alt="手持的微动限位开关小板，侧面可见金属拨杆" style="width:100%;height:auto"></a><figcaption>现场调试时手持的微动限位开关小板（侧面）。</figcaption></figure>
+</div>
+<figure style="margin:1rem 0"><video controls preload="metadata" playsinline poster="../spin/demo/accelerometer-test-poster.jpg" style="display:block;width:100%;max-width:380px;height:auto;background:#000"><source src="../spin/demo/accelerometer-test.mp4" type="video/mp4">你的浏览器不支持视频播放，可<a href="../spin/demo/accelerometer-test.mp4">下载视频</a>。</video><figcaption>加速度传感器接线尝试现场（约 8 秒）。</figcaption></figure>
+<h3>改用双 ESP32 与 WiFi</h3>
+<p>放弃加速度传感器方案后，我们改用两块 ESP32：手机通过 WiFi 控制 A 板，A 板驱动 OLED 小屏，同时向 B 板发送启动信号，由 B 板控制电机。小屏显示电机转速与剩余时间。</p>
+<p>现场手机端 SpinLab 界面显示当前转速和剩余时间，转速按设定曲线升至 600 rpm 后倒计时，再逐步降速；实物电机同步转动。最终联调成功，很开心。OLED 小屏点亮，待机画面为 SPINLAB。</p>
+<figure style="margin:1rem 0"><video controls preload="metadata" playsinline poster="../spin/demo/phone-control-poster.jpg" style="display:block;width:100%;max-width:380px;height:auto;background:#000"><source src="../spin/demo/phone-control.mp4" type="video/mp4">你的浏览器不支持视频播放，可<a href="../spin/demo/phone-control.mp4">下载视频</a>。</video><figcaption>手机端 SpinLab 控制演示（约 21 秒）：转速升至 600 rpm，剩余时间递减，实物同步转动。</figcaption></figure>
+<p>屏幕显示的转速为控制程序的设定／指令值；本次没有用独立测速仪器验证实际轴速。双 ESP32 的新固件源码也未随本次记录上传，<a href="../spin/firmware/README.md">固件目录</a>中仍是 12 月 12–13 日的单 ESP32 设计稿与台架测试程序。</p>
+<h3>现场实物</h3>
+<figure style="margin:1rem 0"><a href="../spin/demo/rig.jpg"><img src="../spin/demo/rig.jpg" alt="紫色电机仓、绿色底座、面包板上的 OLED 小屏与主控板组成的旋涂机实物" style="width:100%;height:auto"></a><figcaption>旋涂机现场实物。面包板上的 OLED 小屏点亮，待机显示 SPINLAB。</figcaption></figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;align-items:start">
+<figure style="margin:0"><a href="../spin/demo/oled-front.jpg"><img src="../spin/demo/oled-front.jpg" alt="OLED 小屏正面，板上有 GND、VDD、SCK、SDA 引脚标注" style="width:100%;height:auto"></a><figcaption>OLED 小屏正面，四针接口为 GND、VDD、SCK、SDA。</figcaption></figure>
+<figure style="margin:0"><a href="../spin/demo/oled-back.jpg"><img src="../spin/demo/oled-back.jpg" alt="OLED 小屏背面，可见驱动电路与焊点" style="width:100%;height:auto"></a><figcaption>OLED 小屏背面。</figcaption></figure>
+</div>
+</section>
 <section id="r2">
 <h2>12 月 18 日 · 旋涂机 R2 打印与试装</h2>
 <p><strong>孔洞堵塞。</strong>模型里留了孔，打印出来却有些孔没通。轴套的窄槽里也能看到残料，试装前得先清理，再用螺丝逐孔试穿。</p>
@@ -55,12 +78,10 @@
   }
 }</code></pre>
 <p><a href="../spin/firmware/SpinS2/SpinS2.ino">Arduino 主程序</a> · <a href="../spin/firmware/SpinS2/Controller.h">联动逻辑与速度曲线</a> · <a href="../spin/firmware/simulation.txt">仿真记录</a>。以 200 步/圈计算，仿真 29 s 共 2140 个脉冲，未测轴转速。</p>
-<h3>黑客松现场迭代 · 待活动后按实补记</h3>
-<ul><li>12 月 19 日上午　设计卡、分工、齿轮实测、首个试配结果与草图。</li>
-<li>12 月 19 日下午　装配和盖检测，保留失败照片、原因判断、具体修改和重试结果。</li>
-<li>12 月 20 日早晨　定稿照片、空载与带盘记录、断线禁启、演示视频和实际转速。</li></ul>
-<p>先验证防护、夹持和闭盖干转，清水观察还要单独检漏。<a href="../spin/field.html#record">现场记录卡</a>预留了实测值和照片编号的位置。</p>
-<p>阶段思考见<a href="../13.html">第 13 条日志</a>。活动后再补充个人贡献和复盘。</p>
+<h3>12 月 19 日 · 现场迭代与验证边界</h3>
+<p>本页上方记录了当天的三轴加速度传感器尝试、失败原因判断，以及改用双 ESP32 + WiFi 实现手机控制、OLED 小屏显示和电机联调的经过，附现场实物照片与两段视频。</p>
+<p>先验证防护、夹持和闭盖干转，清水观察还要单独检漏。<a href="../spin/field.html#record">现场记录卡</a>预留了实测值和照片编号的位置；带盘实测转速、空载与带盘记录仍待补。</p>
+<p>阶段思考见<a href="../13.html">第 13 条日志</a>。个人贡献和复盘待补。</p>
 <details><summary>旧版设计存档</summary><p>旧 STM32 方案仅用于比较，勿按旧图接线。<a href="../设计资料/初步设计.md">初步设计</a> · <a href="../设计资料/模块拆分与调试计划.md">模块计划</a> · <a href="../设计资料/机械装配图.svg">旧装配图</a> · <a href="../设计资料/电气原理图.svg">旧电气图</a> · <a href="../设计资料/机械物料明细.md">旧机械物料</a> · <a href="../设计资料/电源模块设计.md">旧电源设计</a> · <a href="../设计资料/非电源部分物料清单与接线.md">旧接线</a> · <a href="../README.md">日志说明</a></p></details>
 </main>
 </body>

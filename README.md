@@ -2,7 +2,13 @@
 
 黄子歆 · 2026112770 · 大功率半导体专业 · 半导体03班
 
-**12 月 19 日 · 单针秒表验收**　单针秒表完成整机验收，团队合影于西南交大 9 教 9201 室。
+**12 月 19 日 · 旋涂机联调**　三轴加速度传感器读取失败、怀疑短路后放弃；改用双 ESP32 与 WiFi，手机控制 A 板，A 板驱动小屏并向 B 板发送启动信号，小屏显示电机转速与剩余时间，最终联调成功。
+
+[现场记录与视频](records/13.html#wifi-control) · [手机控制演示](spin/demo/phone-control.mp4) · [现场照片](spin/demo/rig.jpg)
+
+<img src="spin/demo/rig.jpg" width="48%" alt="旋涂机实物：紫色电机仓、绿色底座、面包板上的 OLED 小屏与主控">
+
+**12 月 19 日 · 单针秒表验收**　单针秒表完成整机验收，团队合影于西南交大 9 教 9201 室。现场 1 分钟走时与手记对照无误差；重新计时需重新插拔 USB 或使用 bat 重置，高频振荡提示音实测很小。
 
 [验收记录与合影](records/9.html#acceptance) · [验收合影原图](中期记录/验收合影.jpg)
 
@@ -41,7 +47,7 @@ git clone https://github.com/zxhank/HTMLLog.git
 
 - [步进电机标定与空载加速曲线](records/8.html) · [测试代码](spin/firmware/TB6600Ramp/TB6600Ramp.ino)
 - [单针秒表制作过程](records/9.html) · [验收合影](中期记录/验收合影.jpg) · [模型、接线照片与程序](中期记录/)
-- [晶圆旋涂机制作日志](records/13.html) · [图纸与物料](spin/README.md) · [控制程序](spin/firmware/README.md)
+- [晶圆旋涂机制作日志](records/13.html) · [12 月 19 日现场照片与视频](spin/demo/) · [图纸与物料](spin/README.md) · [控制程序](spin/firmware/README.md)
 
 <details>
 <summary>实验数据和早期设计存档</summary>
